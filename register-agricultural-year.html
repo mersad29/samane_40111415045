@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت سال زراعی - سامانه</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="register-agricultural-year-styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Right Sidebar Navigation (RTL) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">سامانه کشاورزی</h1>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">داشبورد</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link dropdown-toggle">
+                            <span class="nav-icon">📋</span>
+                            <span class="nav-text">داده های اولیه</span>
+                            <span class="dropdown-arrow">›</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="register-agricultural-year.html">ثبت سال زراعی</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link dropdown-toggle">
+                            <span class="nav-icon">🏭</span>
+                            <span class="nav-text">عملیات پیمانکار</span>
+                            <span class="dropdown-arrow">›</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="register-factory-payment.html">ثبت پرداخت کارخانه</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                </div>
+
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                        <span id="user_name" class="user-name"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Title -->
+                <div class="page-title-section">
+                    <h2 class="page-title">ثبت سال زراعی</h2>
+                </div>
+
+                <!-- Top Section: Dropdown and Create Button -->
+                <div class="top-section">
+                    <button id="create-btn" class="create-button">+ ایجاد سال جدید</button>
+                    <div class="dropdown-section">
+                        <span id="selected-year-display" class="selected-year-display"></span>
+                        <select id="agricultural-year-select" class="year-dropdown">
+                            <option value="">-- سال را انتخاب کنید --</option>
+                        </select>
+                        <label for="agricultural-year-select" class="dropdown-label">انتخاب سال زراعی:</label>
+                    </div>
+                </div>
+
+                <!-- Search Section -->
+                <div class="search-section">
+                    <input style="display: none;" type="text" id="table-search" placeholder="جستجو سال های زراعی..." class="table-search-input">
+                </div>
+
+                <!-- Table Section -->
+                <div class="table-section">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>عملیات</th>
+                                <th>تاریخ ایجاد</th>
+                                <th>سال زراعی</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body">
+                            <tr data-year="1404">
+                                <td class="actions-column">
+                                    <button class="delete-btn" title="حذف">
+                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                            <line x1="10" y1="11" x2="10" y2="17"></line>
+                                            <line x1="14" y1="11" x2="14" y2="17"></line>
+                                        </svg>
+                                    </button>
+                                </td>
+                                <td>1403-10-15</td>
+                                <td>1404</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-left">
+                    <p>طراحی شده توسط M9rsad</p>
+                </div>
+                <div class="footer-right">
+                    <p>© سامانه کشاورزی 1404</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Modal for Creating New Year -->
+    <div id="create-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="modal-close">&times;</button>
+                <h2>ایجاد سال زراعی جدید</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="year-name-input">نام سال زراعی:</label>
+                    <input type="text" id="year-name-input" placeholder="نام سال را وارد کنید (مثال: 1405)" class="form-input">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="modal-submit-btn" class="modal-button submit">ایجاد</button>
+                <button id="modal-cancel-btn" class="modal-button cancel">لغو</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay hidden"></div>
+
+    <script src="script.js"></script>
+    <script src="register-agricultural-year-script.js"></script>
+</body>
+</html>

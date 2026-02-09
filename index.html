@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه - داشبورد</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Right Sidebar Navigation (RTL) -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="sidebar-title">سامانه کشاورزی</h1>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link active">
+                            <span class="nav-icon">📊</span>
+                            <span class="nav-text">داشبورد</span>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link dropdown-toggle">
+                            <span class="nav-icon">📋</span>
+                            <span class="nav-text">داده های اولیه</span>
+                            <span class="dropdown-arrow">›</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="register-agricultural-year.html">ثبت سال زراعی</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <button class="nav-link dropdown-toggle">
+                            <span class="nav-icon">🏭</span>
+                            <span class="nav-text">عملیات پیمانکار</span>
+                            <span class="dropdown-arrow">›</span>
+                        </button>
+                        <ul class="dropdown-menu">
+                            <li><a href="register-factory-payment.html">ثبت پرداخت کارخانه</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-avatar"></div>
+                        <span id="user_name" class="user-name"></span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Page Title -->
+                <div class="page-title-section">
+                    <h2 class="page-title">سال زراعی: <span id="cyn">1403</span> </h2>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon red-icon">📈</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">ماده فعلی در حساب پیمانکار</h3>
+                            <p class="stat-value">
+                                <span id="ccrb" class="value-amount"></span>
+                                <span class="currency">تومان</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon teal-icon">⚖️</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">کل تناز تحویلی کشاورزان</h3>
+                            <p class="stat-value">
+                                <span id="fcc" class="value-amount"></span>
+                                <span class="currency">تن</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue-icon">📋</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">تعداد قراردادی کشاورزان</h3>
+                            <p class="stat-value">
+                                <span id="total_delivered_tonnage" class="value-amount"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green-icon">➕</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">ماده فعلی در حساب پیمانکار</h3>
+                            <p class="stat-value">
+                                <span id="total_farmers_debt" class="value-amount"></span>
+                                <span class="currency">تومان</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green-light-icon">🌱</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">سود پیمانکار از پذیر</h3>
+                            <p class="stat-value">
+                                <span id="total_farmers_receivable" class="currency"></span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon teal-light-icon">➕</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">کارمزد پیمانکار (سک درصد)</h3>
+                            <p class="stat-value">
+                                <span id="farmers_remaining_settlement" class="value-amount"></span>
+                                <span class="currency">تومان</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue-light-icon">📊</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">وضعیت کلی پیمانکار</h3>
+                            <p class="stat-value">
+                                <span id="contractor_fee" class="value-amount"></span>
+                                <span class="currency">تومان</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon red-light-icon">📌</div>
+                        <div class="stat-content">
+                            <h3 class="stat-label">سود پیمانکار از سم</h3>
+                            <p class="stat-value">
+                                <span id="contractor_seed_profit" class="currency"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer">
+                <div class="footer-left">
+                    <p>طراحی شده توسط M9rsad</p>
+                </div>
+                <div class="footer-right">
+                    <p>© سامانه کشاورزی 1404</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
